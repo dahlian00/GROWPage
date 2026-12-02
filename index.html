@@ -1,33 +1,363 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>GROW: Grounded Reasoning in Orchard Work</title>
-  <meta name="description" content="GROW: an egocentric VideoQA benchmark for orchard decision reasoning. Page under construction.">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="canonical" href="https://dahlian00.github.io/GROWPage/">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500&display=swap">
-  <style>
-:root{
-  --bg:#06090c; --fg:#eef3f5; --muted:#a0acb2; --faint:#5a646a; --accent:#56d2eb;
-  color-scheme: dark;
-}
-@media (prefers-color-scheme: light){
-  :root:not([data-theme="dark"]){ --bg:#f6f7f5; --fg:#10161a; --muted:#51605f; --faint:#8b9694; --accent:#0f8fa8; color-scheme: light; }
-}
-:root[data-theme="light"]{ --bg:#f6f7f5; --fg:#10161a; --muted:#51605f; --faint:#8b9694; --accent:#0f8fa8; color-scheme: light; }
-*{box-sizing:border-box}
-html,body{height:100%}
-body{
-  margin:0; background:var(--bg); color:var(--fg); font-family:'Inter',system-ui,sans-serif;
-  display:flex; align-items:center; justify-content:center; text-align:center;
-  padding-left:max(16px, env(safe-area-inset-left,0px));
-  padding-right:max(16px, env(safe-area-inset-right,0px));
-}
-.soon{font-size:clamp(20px,4vw,28px); letter-spacing:.04em; text-transform:uppercase; color:var(--fg); font-weight:600; margin:0}
-  </style>
-</head>
-<body>
-  <p class="soon">Coming soon</p>
-</body>
+  <head>
+    <title>GROW</title>
+    <meta charset="utf-8">
+    <meta name="description"
+          content="GROW: a diagnostic egocentric VideoQA benchmark for understanding agricultural decision reasoning in real-world orchard operations.">
+    <meta name="keywords" content="GROW, agriculture, egocentric video, VideoQA benchmark, orchard, decision reasoning, vision-language model, VLM">
+    <meta name="author" content="Risa Shinoda, Wei Guo, Masashi Hatano, Kuniaki Saito, Siyao Chen, Nakamasa Inoue, Fumio Okura, Yoichi Sato">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="canonical" href="https://dahlian00.github.io/GROWPage/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="GROW: A Diagnostic Egocentric VideoQA Benchmark for Orchard Decision Reasoning">
+    <meta property="og:description" content="A diagnostic egocentric VideoQA benchmark for understanding agricultural decisions in real-world orchard operations.">
+    <meta property="og:url" content="https://dahlian00.github.io/GROWPage/">
+    <meta property="og:image" content="https://dahlian00.github.io/GROWPage/static/images/fig1_overview.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+    <link rel="stylesheet" href="./static/css/bulma.min.css">
+    <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="./static/css/index.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script defer src="./static/js/fontawesome.all.min.js"></script>
+    <script src="./static/js/bulma-carousel.min.js"></script>
+    <script src="./static/js/bulma-slider.min.js"></script>
+    <script src="./static/js/index.js"></script>
+  </head>
+  <body>
+
+    <nav class="navbar" role="navigation" aria-label="main navigation">
+      <div class="navbar-brand">
+        <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </a>
+      </div>
+      <div class="navbar-menu">
+        <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+          <div class="navbar-item has-dropdown is-hoverable">
+            <a class="navbar-link">
+              More Research
+            </a>
+            <div class="navbar-dropdown">
+              <a class="navbar-item" href="https://dahlian00.github.io/AgroBenchPage/">
+                <b>AgroBench</b>
+              </a>
+              <a class="navbar-item" href="https://dahlian00.github.io/AnimalCluePage/">
+                <b>AnimalClue</b>
+              </a>
+              <a class="navbar-item" href="https://dahlian00.github.io/PetFacePage/">
+                <b>PetFace</b>
+              </a>
+              <a class="navbar-item" href="https://dahlian00.github.io/SegRCDBPage/">
+                SegRCDB
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero hero-video-bg">
+      <video class="hero-bg-video" autoplay muted loop playsinline>
+        <source src="static/videos/hero_bg.mp4" type="video/mp4">
+      </video>
+      <div class="hero-bg-overlay"></div>
+      <div class="hero-body has-text-centered">
+        <h1 class="title is-1 publication-title is-bold">
+          <span class="mmmu">GROW</span>: A Diagnostic Egocentric VideoQA Benchmark<br>for Orchard Decision Reasoning
+        </h1>
+        <h2 class="subtitle is-4 publication-subtitle">
+          Grounded Reasoning in Orchard Work
+        </h2>
+        <div class="is-size-5 publication-authors">
+          <br>
+          <span class="author-block">Risa Shinoda<sup>1</sup>,</span>
+          <span class="author-block">Wei Guo<sup>1</sup>,</span>
+          <span class="author-block">Masashi Hatano<sup>1</sup>,</span>
+          <span class="author-block">Kuniaki Saito<sup>2</sup></span>
+          <br>
+          <span class="author-block">Siyao Chen<sup>1</sup>,</span>
+          <span class="author-block">Nakamasa Inoue<sup>3</sup>,</span>
+          <span class="author-block">Fumio Okura<sup>4</sup>,</span>
+          <span class="author-block">Yoichi Sato<sup>1</sup></span>
+        </div>
+        <div class="is-size-6 has-text-centered mt-3">
+          <p><sup>1</sup>The University of Tokyo &emsp; <sup>2</sup>OMRON SINIC X Corporation</p>
+          <p><sup>3</sup>Institute of Science Tokyo &emsp; <sup>4</sup>The University of Osaka</p>
+        </div>
+      </div>
+      <div class="column has-text-centered">
+        <div class="publication-links">
+          <span class="link-block">
+            <a href="https://arxiv.org/abs/2612.00853" target="_blank" rel="noopener noreferrer" class="external-link button is-normal is-rounded is-dark">
+              <span class="icon"><i class="fas fa-file-pdf"></i></span>
+              <span>Paper</span>
+            </a>
+          </span>
+          <span class="link-block">
+            <a class="external-link button is-normal is-rounded is-dark" disabled title="Coming soon">
+              <span class="icon" style="font-size:18px">🤗</span>
+              <span>Dataset</span>
+            </a>
+          </span>
+          <span class="link-block">
+            <a class="external-link button is-normal is-rounded is-dark" disabled title="Coming soon">
+              <span class="icon"><i class="fab fa-github"></i></span>
+              <span>Code</span>
+            </a>
+          </span>
+          <span class="link-block">
+            <a class="external-link button is-normal is-rounded is-dark" disabled title="Coming soon">
+              <span class="icon"><i class="fab fa-youtube"></i></span>
+              <span>Video</span>
+            </a>
+          </span>
+        </div>
+        <p class="is-size-6 has-text-grey">Dataset, code, and video — coming soon.</p>
+      </div>
+    </section>
+
+    <section class="hero teaser">
+      <div class="container is-max-widescreen has-text-centered">
+        <img src="static/images/fig1_overview.png" alt="GROW overview: a real-world egocentric agricultural video with a highlighted target, a Reasoning QA example, complementary Visual Evidence QA and Agricultural Knowledge QA, and example frames from five of GROW's diverse crop-operation pairs" style="width: 100%; max-width: 1500px;">
+        <p class="content" style="margin-top: 1.5em;">
+          Each decision in GROW is grounded in a real orchard video: the target of the operation is
+          highlighted, and the same decision is probed from three angles&mdash;Reasoning, Visual
+          Evidence, and Agricultural Knowledge. The dataset spans a wide range of crops and
+          operations captured in real fieldwork.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="margin-bottom: 2vh;">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Abstract</h2>
+            <div class="content has-text-justified">
+              <p>
+                Agricultural decision making requires workers to combine fine-grained visual
+                observations with specialized cultivation knowledge. Understanding the reasoning
+                behind such decisions is essential for developing intelligent agricultural systems,
+                yet remains largely unexplored in real-world agricultural operations.
+              </p>
+              <p>
+                In this work, we introduce <strong>GROW</strong> (<strong>G</strong>rounded
+                <strong>R</strong>easoning in <strong>O</strong>rchard <strong>W</strong>ork), a
+                diagnostic egocentric VideoQA benchmark for understanding agricultural decisions in
+                real-world orchard operations and, to our knowledge, the first agricultural video QA
+                dataset. Our dataset comprises three question types: Reasoning QA, Visual Evidence
+                QA, and Agricultural Knowledge QA, enabling us to identify which aspects of
+                agricultural decision understanding VLMs struggle with. To construct this benchmark,
+                we collect approximately 10 hours of egocentric video covering 8 crops and 17
+                agricultural operations, totaling 30 crop&ndash;operation combinations together with
+                complementary external viewpoints and expert explanations of the decisions made
+                during fieldwork.
+              </p>
+              <p>
+                Experiments with diverse VLMs reveal substantial gaps between agricultural knowledge
+                and decision-level reasoning. Our diagnostic analyses further suggest that visual
+                understanding remains an important bottleneck, highlighting the need to improve the
+                perception of fine-grained visual evidence in real-world agricultural environments.
+                We hope this benchmark will facilitate future research on egocentric understanding
+                and intelligent assistance for agricultural work.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="margin-bottom: 2vh;">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Video</h2>
+            <div class="content has-text-centered">
+              <div class="notification" style="background-color: #f5f5f5;">
+                <p class="is-size-5">Trailer video &mdash; coming soon.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero is-light is-small">
+      <div class="hero-body has-text-centered">
+        <h1 class="title is-1 mmmu">Dataset Overview</h1>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container is-max-widescreen">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <div class="columns is-mobile is-multiline has-text-centered stat-row">
+              <div class="column">
+                <p class="title is-3">2,031</p>
+                <p class="subtitle is-6">Question&ndash;Answer Pairs</p>
+              </div>
+              <div class="column">
+                <p class="title is-3">8</p>
+                <p class="subtitle is-6">Crops</p>
+              </div>
+              <div class="column">
+                <p class="title is-3">17</p>
+                <p class="subtitle is-6">Agricultural Operations</p>
+              </div>
+              <div class="column">
+                <p class="title is-3">30</p>
+                <p class="subtitle is-6">Crop&ndash;Operation Combinations</p>
+              </div>
+              <div class="column">
+                <p class="title is-3">10 hrs</p>
+                <p class="subtitle is-6">Egocentric Footage</p>
+              </div>
+              <div class="column">
+                <p class="title is-3">35.6 hrs</p>
+                <p class="subtitle is-6">Camera-Hours (All Viewpoints)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="columns is-centered has-text-centered" style="margin-top: 2vh;">
+          <div class="column is-full">
+            <img src="static/images/stats_overview.png" alt="GROW dataset statistics: a sunburst chart of crop-action pairs across 8 crops, example video frames for Pruning, Thinning, Fruit Management, and Shoot and Canopy operation groups, and a bar chart of reasoning categories such as Size, Spatial Position, and Appearance/Damage" style="max-width: 100%; width: 100%;">
+          </div>
+        </div>
+
+        <div class="columns is-centered has-text-centered" style="margin-top: 3rem;">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Three Question Types</h2>
+            <div class="content has-text-justified">
+              <p>
+                Every decision in GROW is diagnosed along three separate axes&mdash;Reasoning
+                (<span style="color:#c0506a; font-weight:bold;">R</span>), Visual Evidence
+                (<span style="color:#3f7fc1; font-weight:bold;">VE</span>), and Agricultural
+                Knowledge (<span style="color:#e67e22; font-weight:bold;">AK</span>)&mdash;letting
+                us pinpoint exactly where a model's understanding breaks down: whether it fails to
+                perceive the relevant visual evidence, lacks the underlying agricultural knowledge,
+                or fails to combine the two into correct reasoning.
+              </p>
+            </div>
+            <div class="content has-text-centered">
+              <img src="static/images/task_define.png" alt="Diagram of a farmer's decision process while pruning a peach tree, observing an upright shoot in the canopy that may block sunlight and deciding to remove it, broken down into Visual Evidence QA, Agricultural Knowledge QA, and Reasoning QA" class="center" style="max-width: 820px; width: 100%;">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Examples</h2>
+          </div>
+        </div>
+        <div class="columns is-centered">
+          <div class="column is-four-fifths">
+            <div class="carousel results-carousel">
+              <div class="box m-5">
+                <div class="content has-text-centered">
+                  <img src="static/images/example_peach_pruning.png" alt="GROW example: peach pruning, with Reasoning, Visual Evidence, and Agricultural Knowledge QA cards and per-model answer choices" style="max-width: 640px; width: 100%;">
+                </div>
+              </div>
+              <div class="box m-5">
+                <div class="content has-text-centered">
+                  <img src="static/images/example_grape_tendril.png" alt="GROW example: grape tendril removal, with Reasoning, Visual Evidence, and Agricultural Knowledge QA cards and per-model answer choices" style="max-width: 640px; width: 100%;">
+                </div>
+              </div>
+              <div class="box m-5">
+                <div class="content has-text-centered">
+                  <img src="static/images/example_grape_training.png" alt="GROW example: grape shoot training, with Reasoning, Visual Evidence, and Agricultural Knowledge QA cards and per-model answer choices" style="max-width: 640px; width: 100%;">
+                </div>
+              </div>
+              <div class="box m-5">
+                <div class="content has-text-centered">
+                  <img src="static/images/example_persimmon_harvest.png" alt="GROW example: persimmon harvest, with Reasoning, Visual Evidence, and Agricultural Knowledge QA cards and per-model answer choices" style="max-width: 640px; width: 100%;">
+                </div>
+              </div>
+              <div class="box m-5">
+                <div class="content has-text-centered">
+                  <img src="static/images/example_mandarin_fruit_thinning.png" alt="GROW example: mandarin fruit thinning, with Reasoning, Visual Evidence, and Agricultural Knowledge QA cards and per-model answer choices" style="max-width: 640px; width: 100%;">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero is-light is-small">
+      <div class="hero-body has-text-centered">
+        <h1 class="title is-1 mmmu">Results</h1>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-full">
+            <div class="content has-text-centered">
+              <img src="static/images/results_table.png" alt="Table of GROW model performance across agricultural operation categories (Pruning, Thinning, Fruit Management, Shoot and Canopy, and Overall), reporting R, VE, AK, and ALL3 scores for closed-source and open-weight vision-language models" class="center" style="max-width: 100%;">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="margin-bottom: 2vh;">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Release</h2>
+            <div class="content has-text-centered">
+              <div class="notification" style="background-color: #f5f5f5;">
+                <p class="is-size-5">The paper is available on <a href="https://arxiv.org/abs/2612.00853" target="_blank" rel="noopener noreferrer">arXiv</a>. Dataset and code are coming soon.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="BibTeX">
+      <div class="container is-max-desktop content">
+        <h2 class="title is-3 has-text-centered">BibTeX</h2>
+        <pre style="white-space: pre-wrap; word-wrap: break-word;"><code>@article{shinoda2026grow,
+  title={GROW: A Diagnostic Egocentric VideoQA Benchmark for Orchard Decision Reasoning},
+  author={Shinoda, Risa and Guo, Wei and Hatano, Masashi and Saito, Kuniaki and Chen, Siyao and Inoue, Nakamasa and Okura, Fumio and Sato, Yoichi},
+  journal={arXiv preprint arXiv:2612.00853},
+  year={2026},
+  url={https://arxiv.org/abs/2612.00853}
+}</code></pre>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This website is adapted from <a href="https://nerfies.github.io/">Nerfies</a> and <a href="https://mathvista.github.io/">MathVista</a>, licensed under a <a rel="license"
+                                                  href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+              Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </body>
 </html>
